@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  font-family: Georgia, serif;
+  background: linear-gradient(145deg, #100819, #17182c);
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.logo {
+  margin-bottom: 30px;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+}
+
+.logo span {
+  display: table;
+  margin: 4px auto;
+  padding: 3px 12px;
+  border-radius: 8px;
+  transform: rotate(-2deg);
+}
+
+.yellow { background: #f6c94e; }
+.pink { background: #ed777d; }
+.blue { background: #79a9ee; }
+
+.form-card {
+  background: #fff;
+  padding: 45px 25px 30px;
+  border-radius: 42px;
+}
+
+h2 {
+  font-size: 25px;
+  color: #24152e;
+  margin-bottom: 25px;
+}
+
+input, select {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 30px;
+  border: 2px solid #ead8d7;
+  border-radius: 25px;
+  background: white;
+  font-size: 19px;
+  color: #70515c;
+}
+
+.date-fields {
+  display: flex;
+  gap: 15px;
+}
+
+.date-fields select {
+  width: 50%;
+}
+
+button {
+  cursor: pointer;
+}
+
+.next-btn {
+  width: 95%;
+  padding: 22px;
+  margin-top: 27px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(100deg, #d74691, #e77ca8);
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.footer {
+  margin-top: 65px;
+  color: #aaa8b9;
+  font-family: Arial, sans-serif;
+  line-height: 2.2;
+}
+
+.footer span {
+  display: inline-block;
+  border: 1px solid #e44b9c;
+  color: #e44b9c;
+  border-radius: 25px;
+  padding: 2px 14px;
+  margin: 3px;
+}
+
+.result {
+  display: none;
+  padding: 45px 20px;
+  background: white;
+  border-radius: 35px;
+  color: #29172e;
+}
+
+.result h1 {
+  color: #d74691;
+  margin-bottom: 20px;
+}
+
+.result p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.back-btn {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 20px;
+  background: #d74691;
+  color: white;
+}
+
+@media(max-width: 480px) {
+  .form-card {
+    padding: 35px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo" id="logo">
+    <span class="yellow">CREATE A</span>
+    <span class="pink">BIRTHDAY</span>
+    <span class="blue">CARD!</span>
+  </div>
+
+  <div class="form-card" id="birthdayForm">
+
+    <h2>Whose birthday is it?</h2>
+
+    <input
+      type="text"
+      id="personName"
+      placeholder="Enter their name"
+    >
+
+    <h2>When is the special day? 📅</h2>
+
+    <div class="date-fields">
+      <select id="month">
+        <option value="">Month</option>
+        <option>Jan</option>
+        <option>Feb</option>
+        <option>Mar</option>
+        <option>Apr</option>
+        <option>May</option>
+        <option>Jun</option>
+        <option>Jul</option>
+        <option>Aug</option>
+        <option>Sep</option>
+        <option>Oct</option>
+        <option>Nov</option>
+        <option>Dec</option>
+      </select>
+
+      <select id="day">
+        <option value="">Day</option>
+        <script>
+          for(let i = 1; i <= 31; i++) {
+            document.write(
+              `<option value="${i}">${i}</option>`
+            );
+          }
+        </script>
+      </select>
+    </div>
+  </div>
+
+  <button class="next-btn" id="nextBtn"
+    onclick="createCard()">
+    Next
+  </button>
+
+  <div class="result" id="result">
+    <h1 id="greeting"></h1>
+    <p id="message"></p>
+    <button class="back-btn" onclick="goBack()">
+      Go Back
+    </button>
+  </div>
+
+  <div class="footer" id="footer">
+    <p>Explore more Birthday Surprise experiences:</p>
+    <span>Apology</span>
+    <span>Proposal</span>
+    <span>Personalised Song</span>
+    <span>Miss You</span>
+    <span>Anniversary</span>
+    <span>Wedding Invitation</span>
+  </div>
+
+</div>
+
+<script>
+function createCard() {
+
+  const name = document.getElementById("personName").value.trim();
+  const month = document.getElementById("month").value;
+  const day = document.getElementById("day").value;
+
+  if(!name || !month || !day) {
+    alert("Please fill in all the details!");
+    return;
+  }
+
+  const limits = {
+    Jan:31, Feb:29, Mar:31, Apr:30,
+    May:31, Jun:30, Jul:31, Aug:31,
+    Sep:30, Oct:31, Nov:30, Dec:31
+  };
+
+  if(Number(day) > limits[month]) {
+    alert("Please select a valid date!");
+    return;
+  }
+
+  document.getElementById("greeting").textContent =
+    `Happy Birthday, ${name}! 🎂`;
+
+  document.getElementById("message").textContent =
+    `Your special day is ${month} ${day}. Let's make it unforgettable! 💗`;
+
+  document.getElementById("birthdayForm").style.display = "none";
+  document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("logo").style.display = "none";
+  document.getElementById("footer").style.display = "none";
+  document.getElementById("result").style.display = "block";
+}
+
+function goBack() {
+  document.getElementById("birthdayForm").style.display = "block";
+  document.getElementById("nextBtn").style.display = "block";
+  document.getElementById("logo").style.display = "block";
+  document.getElementById("footer").style.display = "block";
+  document.getElementById("result").style.display = "none";
+}
+</script>
+
+</body>
+</html>
